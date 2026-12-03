@@ -18,6 +18,32 @@
     <nav aria-label="Primary navigation">
       <a class="nav-link active" href="#search">Flights</a>
       <a class="nav-link" href="#alerts">My Alerts</a>
+      <label class="currency-control" title="Display currency">
+        <span>Currency</span>
+        <select id="currencySelect" aria-label="Display currency">
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="GBP">GBP</option>
+          <option value="INR">INR</option>
+          <option value="AED">AED</option>
+          <option value="JPY">JPY</option>
+          <option value="CNY">CNY</option>
+          <option value="SGD">SGD</option>
+          <option value="AUD">AUD</option>
+          <option value="CAD">CAD</option>
+          <option value="NZD">NZD</option>
+          <option value="BRL">BRL</option>
+          <option value="MXN">MXN</option>
+          <option value="ZAR">ZAR</option>
+          <option value="SAR">SAR</option>
+          <option value="TRY">TRY</option>
+          <option value="QAR">QAR</option>
+          <option value="KRW">KRW</option>
+          <option value="THB">THB</option>
+          <option value="MYR">MYR</option>
+          <option value="IDR">IDR</option>
+        </select>
+      </label>
     </nav>
   </header>
 
@@ -182,7 +208,7 @@
             </div>
             <div class="alert-form">
               <label for="targetPrice">Target price</label>
-              <div class="price-input"><span>$</span><input id="targetPrice" type="number" min="100" value="500"></div>
+              <div class="price-input"><span id="targetCurrencySymbol">USD</span><input id="targetPrice" type="number" min="100" value="500"></div>
               <button type="button" id="createAlert">Create alert</button>
             </div>
           </div>

@@ -58,7 +58,80 @@ const flights = [
   { airline: "EVA Air", code: "BR", departure: "11:20", arrival: "16:15", duration: 14.55, stops: 1, price: 772, airportIn: "LAX", airportOut: "TPE", color: "#5f9a51" }
 ];
 
-const state = { trip: "round", origin: "New York", destination: "London" };
+const currencyRates = {
+  USD: { rate: 1, locale: "en-US" },
+  EUR: { rate: 0.92, locale: "de-DE" },
+  GBP: { rate: 0.79, locale: "en-GB" },
+  INR: { rate: 83.10, locale: "en-IN" },
+  AED: { rate: 3.67, locale: "en-AE" },
+  JPY: { rate: 150.20, locale: "ja-JP" },
+  CNY: { rate: 7.18, locale: "zh-CN" },
+  SGD: { rate: 1.34, locale: "en-SG" },
+  AUD: { rate: 1.52, locale: "en-AU" },
+  CAD: { rate: 1.36, locale: "en-CA" },
+  NZD: { rate: 1.64, locale: "en-NZ" },
+  BRL: { rate: 4.98, locale: "pt-BR" },
+  MXN: { rate: 17.12, locale: "es-MX" },
+  ZAR: { rate: 18.62, locale: "en-ZA" },
+  SAR: { rate: 3.75, locale: "ar-SA" },
+  TRY: { rate: 32.40, locale: "tr-TR" },
+  QAR: { rate: 3.64, locale: "ar-QA" },
+  KRW: { rate: 1320, locale: "ko-KR" },
+  THB: { rate: 35.80, locale: "th-TH" },
+  MYR: { rate: 4.70, locale: "ms-MY" },
+  IDR: { rate: 15950, locale: "id-ID" }
+};
+
+const state = { trip: "round", origin: "New York", destination: "London", currency: "USD" };
+
+function currencyForLocation(location) {
+  const value = location.toLowerCase();
+  if (/(london|paris|frankfurt|amsterdam|madrid|rome|dublin|lisbon|vienna|zurich|brussels|stockholm|oslo|copenhagen|helsinki|warsaw|istanbul)/.test(value)) {
+    return value.includes("london") ? "GBP" : (value.includes("istanbul") ? "TRY" : "EUR");
+  }
+  if (/(mumbai|new delhi|delhi|india)/.test(value)) return "INR";
+  if (/(dubai|abu dhabi|doha|riyadh|oman|qatar|kuwait|bahrain)/.test(value)) return value.includes("doha") ? "QAR" : "AED";
+  if (/(tokyo|osaka|japan)/.test(value)) return "JPY";
+  if (/(singapore)/.test(value)) return "SGD";
+  if (/(sydney|melbourne|brisbane|perth|australia)/.test(value)) return "AUD";
+  if (/(auckland|new zealand)/.test(value)) return "NZD";
+  if (/(toronto|vancouver|montreal|canada)/.test(value)) return "CAD";
+  if (/(sao paulo|rio de janeiro|brazil)/.test(value)) return "BRL";
+  if (/(mexico city|cancun|mexico)/.test(value)) return "MXN";
+  if (/(cape town|johannesburg|south africa)/.test(value)) return "ZAR";
+  if (/(china|beijing|shanghai|guangzhou|hong kong)/.test(value)) return "CNY";
+  if (/(korea|seoul)/.test(value)) return "KRW";
+  if (/(thailand|bangkok)/.test(value)) return "THB";
+  if (/(malaysia|kuala lumpur)/.test(value)) return "MYR";
+  if (/(indonesia|jakarta)/.test(value)) return "IDR";
+  return "USD";
+}
+
+function detectLocationCurrency() {
+  const locale = navigator.language || "en-US";
+  const localeMap = {
+    "en-IN": "INR", "en-GB": "GBP", "de-DE": "EUR", "fr-FR": "EUR",
+    "en-AE": "AED", "en-SG": "SGD", "en-AU": "AUD", "en-CA": "CAD",
+    "en-NZ": "NZD", "pt-BR": "BRL", "es-MX": "MXN", "en-ZA": "ZAR",
+    "ja-JP": "JPY", "zh-CN": "CNY", "ar-SA": "SAR"
+  };
+  return localeMap[locale] || localeMap[locale.slice(0, 2)] || "USD";
+}
+
+function convertUsdToCurrency(amountUsd) {
+  const config = currencyRates[state.currency] || currencyRates.USD;
+  return amountUsd * config.rate;
+}
+
+function formatCurrency(amountUsd) {
+  const config = currencyRates[state.currency] || currencyRates.USD;
+  const amount = convertUsdToCurrency(amountUsd);
+  return new Intl.NumberFormat(config.locale, {
+    style: "currency",
+    currency: state.currency,
+    maximumFractionDigits: state.currency === "JPY" || state.currency === "KRW" || state.currency === "IDR" ? 0 : 0
+  }).format(amount);
+}
 
 function toDateInputValue(date) {
   const offset = date.getTimezoneOffset();
@@ -105,7 +178,7 @@ function renderFlexibleDates() {
     const active = offset === 0 ? " active" : "";
     const label = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric" }).format(date);
     return `<button type="button" class="date-card${active}" data-date="${toDateInputValue(date)}">
-      <span>${label}</span><strong>$${prices[index]}</strong><small>${index === 3 ? "Lowest" : "Available"}</small>
+      <span>${label}</span><strong>${formatCurrency(prices[index])}</strong><small>${index === 3 ? "Lowest" : "Available"}</small>
     </button>`;
   }).join("");
 }
@@ -138,7 +211,8 @@ function formatDuration(hours) {
 function renderFlights() {
   const result = getFilteredFlights();
   document.querySelector("#resultsTitle").textContent = `${state.origin} to ${state.destination}`;
-  document.querySelector("#targetPrice").value = result.length ? Math.round(result[0].price * 0.95) : 500;
+  document.querySelector("#targetPrice").value = result.length ? Math.round(convertUsdToCurrency(result[0].price * 0.95)) : Math.round(convertUsdToCurrency(500));
+  document.querySelector("#targetCurrencySymbol").textContent = state.currency;
 
   const list = document.querySelector("#flightList");
   if (!result.length) {
@@ -156,7 +230,7 @@ function renderFlights() {
         <span>${stops}</span>
       </div>
       <div class="time-block"><strong>${flight.arrival}</strong><span>${flight.airportOut}</span></div>
-      <div class="price-block"><strong>$${flight.price}</strong><span>per trip</span></div>
+      <div class="price-block"><strong>${formatCurrency(flight.price)}</strong><span>per trip</span></div>
       <button type="button" class="select-flight" data-airline="${flight.airline}">Select</button>
     </article>`;
   }).join("");
@@ -212,6 +286,13 @@ function showToast(message) {
   showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
 }
 
+state.currency = detectLocationCurrency();
+if ([...document.querySelector("#currencySelect").options].some(option => option.value === state.currency)) {
+  document.querySelector("#currencySelect").value = state.currency;
+} else {
+  state.currency = "USD";
+  document.querySelector("#currencySelect").value = "USD";
+}
 renderAirlineFilters();
 setInitialDates();
 renderFlexibleDates();
@@ -222,6 +303,11 @@ document.querySelector("#searchForm").addEventListener("submit", event => {
   event.preventDefault();
   state.origin = document.querySelector("#origin").value.trim() || "New York";
   state.destination = document.querySelector("#destination").value.trim() || "London";
+  const locationCurrency = currencyForLocation(state.destination);
+  if ([...document.querySelector("#currencySelect").options].some(option => option.value === locationCurrency)) {
+    state.currency = locationCurrency;
+    document.querySelector("#currencySelect").value = locationCurrency;
+  }
   renderFlexibleDates();
   renderFlights();
   showToast(`Searching ${state.origin} to ${state.destination}`);
@@ -268,6 +354,12 @@ document.querySelector("#durationFilter").addEventListener("input", event => {
 });
 document.querySelector("#passengers").addEventListener("change", renderFlights);
 document.querySelector("#sortSelect").addEventListener("change", renderFlights);
+document.querySelector("#currencySelect").addEventListener("change", event => {
+  state.currency = event.target.value;
+  renderFlexibleDates();
+  renderFlights();
+  showToast(`Prices now displayed in ${state.currency}`);
+});
 
 document.querySelector("#resetFilters").addEventListener("click", () => {
   document.querySelectorAll('.filters input[type="checkbox"]').forEach(input => input.checked = true);
@@ -283,14 +375,21 @@ document.querySelector("#flightList").addEventListener("click", event => {
 
 document.querySelector("#createAlert").addEventListener("click", () => {
   const target = Number(document.querySelector("#targetPrice").value);
-  if (!target || target < 100) {
-    showToast("Enter a target price of at least $100");
+  if (!target || target < 1) {
+    showToast(`Enter a valid target price in ${state.currency}`);
     return;
   }
   const alerts = JSON.parse(localStorage.getItem("skyfareAlerts") || "[]");
-  alerts.push({ origin: state.origin, destination: state.destination, target, createdAt: new Date().toISOString() });
+  alerts.push({
+    origin: state.origin,
+    destination: state.destination,
+    target,
+    currency: state.currency,
+    targetUsd: target / (currencyRates[state.currency]?.rate || 1),
+    createdAt: new Date().toISOString()
+  });
   localStorage.setItem("skyfareAlerts", JSON.stringify(alerts));
-  showToast(`Alert created for ${state.origin} to ${state.destination} under $${target}`);
+  showToast(`Alert created for ${state.origin} to ${state.destination} under ${target.toLocaleString()} ${state.currency}`);
 });
 
 window.addEventListener("resize", drawChart);

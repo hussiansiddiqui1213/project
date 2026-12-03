@@ -56,6 +56,22 @@ button { cursor: pointer; }
 }
 
 nav { display: flex; align-items: center; gap: 30px; height: 100%; }
+.currency-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.currency-control select {
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+  color: var(--ink);
+  padding: 0 8px;
+}
 .nav-link {
   height: 100%;
   display: flex;
