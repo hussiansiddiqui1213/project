@@ -10,6 +10,7 @@ A responsive, self-contained airline fare search demo built with HTML, CSS, and 
 - Stops, airline, duration, and sorting filters
 - 90-day fare chart
 - Browser-persisted price alerts
+- Broad international airline directory and sample international fares
 
 ## Run
 

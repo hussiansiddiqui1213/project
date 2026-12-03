@@ -242,6 +242,8 @@ fieldset {
 }
 legend { padding-right: 8px; color: var(--navy); font-weight: 800; }
 fieldset label { display: flex; align-items: center; gap: 8px; margin: 9px 0; color: var(--muted); font-size: 13px; }
+.airline-filter-list { max-height: 250px; overflow-y: auto; padding-right: 4px; }
+.filter-airline-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; }
 input[type="checkbox"] { accent-color: var(--blue); }
 input[type="range"] { width: 100%; accent-color: var(--blue); }
 .range-label { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }

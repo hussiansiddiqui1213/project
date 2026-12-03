@@ -1,10 +1,61 @@
+const airlineDirectory = [
+  ["Air Canada", "AC", "#ef5b5b"], ["Air France", "AF", "#1f73d2"], ["American Airlines", "AA", "#3b78c4"],
+  ["British Airways", "BA", "#274f91"], ["Delta Air Lines", "DL", "#9a2735"], ["United Airlines", "UA", "#3057a8"],
+  ["Emirates", "EK", "#b83a2e"], ["Qatar Airways", "QR", "#722a50"], ["Etihad Airways", "EY", "#b8922d"],
+  ["Lufthansa", "LH", "#edb313"], ["KLM", "KL", "#38a6c8"], ["Turkish Airlines", "TK", "#c74343"],
+  ["Swiss", "LX", "#cf3030"], ["Austrian Airlines", "OS", "#b93235"], ["Iberia", "IB", "#d52e36"],
+  ["Singapore Airlines", "SQ", "#79633f"], ["Cathay Pacific", "CX", "#6b8795"], ["Japan Airlines", "JL", "#d64a49"],
+  ["ANA", "NH", "#315ca8"], ["Korean Air", "KE", "#4a74a8"], ["China Southern", "CZ", "#cf5a67"],
+  ["China Eastern", "MU", "#7467ad"], ["Air China", "CA", "#db5d52"], ["Hainan Airlines", "HU", "#ab2f36"],
+  ["Thai Airways", "TG", "#7767a8"], ["Malaysia Airlines", "MH", "#bc414d"], ["Vietnam Airlines", "VN", "#5c78ad"],
+  ["Gulf Air", "GF", "#bb8a55"], ["Saudia", "SV", "#4a9b72"], ["Oman Air", "WY", "#a38a58"],
+  ["Qantas", "QF", "#df3d42"], ["Air New Zealand", "NZ", "#191919"], ["LATAM", "LA", "#3c4d91"],
+  ["Avianca", "AV", "#b82e32"], ["Aeromexico", "AM", "#284d78"], ["Copa Airlines", "CM", "#244e83"],
+  ["Alaska Airlines", "AS", "#4c6694"], ["JetBlue", "B6", "#315aab"], ["Southwest", "WN", "#b83e56"],
+  ["Ryanair", "FR", "#3959a3"], ["easyJet", "U2", "#de7435"], ["Vueling", "VY", "#d9ac20"],
+  ["Norwegian", "DY", "#cf3f4d"], ["Finnair", "AY", "#2e78b3"], ["SAS", "SK", "#3d66a8"],
+  ["TAP Air Portugal", "TP", "#88a849"], ["ITA Airways", "AZ", "#16764c"], ["LOT Polish", "LO", "#5a75a3"],
+  ["Air India", "AI", "#ba4851"], ["IndiGo", "6E", "#415f9b"], ["Vistara", "UK", "#8b6a8d"],
+  ["Ethiopian Airlines", "ET", "#9c7650"], ["EgyptAir", "MS", "#8e6d38"], ["Royal Air Maroc", "AT", "#b73c43"],
+  ["Kenya Airways", "KQ", "#c13a3c"], ["South African Airways", "SA", "#45668a"],
+  ["EVA Air", "BR", "#5f9a51"], ["Philippine Airlines", "PR", "#2f66a3"], ["Garuda Indonesia", "GA", "#55a3a5"]
+];
+
 const flights = [
-  { airline: "Skyline", code: "SL", departure: "08:20", arrival: "20:15", duration: 7.55, stops: 0, price: 482, airportIn: "JFK", airportOut: "LHR", color: "#2366d1" },
-  { airline: "Atlantic", code: "AT", departure: "11:45", arrival: "23:55", duration: 8.10, stops: 0, price: 518, airportIn: "JFK", airportOut: "LHR", color: "#df6d55" },
-  { airline: "CloudJet", code: "CJ", departure: "14:10", arrival: "04:05", duration: 9.55, stops: 1, price: 395, airportIn: "JFK", airportOut: "LHR", color: "#7b61c9" },
-  { airline: "Pacific", code: "PC", departure: "19:30", arrival: "11:50", duration: 11.20, stops: 1, price: 428, airportIn: "EWR", airportOut: "LHR", color: "#16866f" },
-  { airline: "Atlantic", code: "AT", departure: "21:15", arrival: "14:40", duration: 12.25, stops: 1, price: 549, airportIn: "JFK", airportOut: "LGW", color: "#df6d55" },
-  { airline: "Skyline", code: "SL", departure: "06:50", arrival: "22:35", duration: 10.45, stops: 2, price: 365, airportIn: "EWR", airportOut: "LHR", color: "#2366d1" }
+  { airline: "Air Canada", code: "AC", departure: "07:10", arrival: "19:20", duration: 7.16, stops: 0, price: 468, airportIn: "JFK", airportOut: "LHR", color: "#ef5b5b" },
+  { airline: "Air France", code: "AF", departure: "17:35", arrival: "06:05", duration: 7.50, stops: 0, price: 521, airportIn: "JFK", airportOut: "CDG", color: "#1f73d2" },
+  { airline: "American Airlines", code: "AA", departure: "18:50", arrival: "07:20", duration: 7.50, stops: 0, price: 498, airportIn: "JFK", airportOut: "LHR", color: "#3b78c4" },
+  { airline: "British Airways", code: "BA", departure: "20:15", arrival: "08:45", duration: 7.50, stops: 0, price: 536, airportIn: "JFK", airportOut: "LHR", color: "#274f91" },
+  { airline: "Delta Air Lines", code: "DL", departure: "21:05", arrival: "09:35", duration: 7.50, stops: 0, price: 512, airportIn: "JFK", airportOut: "LHR", color: "#9a2735" },
+  { airline: "United Airlines", code: "UA", departure: "22:10", arrival: "10:40", duration: 7.50, stops: 0, price: 529, airportIn: "EWR", airportOut: "LHR", color: "#3057a8" },
+  { airline: "Emirates", code: "EK", departure: "23:30", arrival: "19:55", duration: 13.25, stops: 1, price: 615, airportIn: "JFK", airportOut: "DXB", color: "#b83a2e" },
+  { airline: "Qatar Airways", code: "QR", departure: "16:20", arrival: "13:30", duration: 13.10, stops: 1, price: 598, airportIn: "JFK", airportOut: "DOH", color: "#722a50" },
+  { airline: "Etihad Airways", code: "EY", departure: "14:15", arrival: "11:25", duration: 13.10, stops: 1, price: 625, airportIn: "JFK", airportOut: "AUH", color: "#b8922d" },
+  { airline: "Lufthansa", code: "LH", departure: "15:55", arrival: "05:45", duration: 8.50, stops: 0, price: 544, airportIn: "JFK", airportOut: "FRA", color: "#edb313" },
+  { airline: "KLM", code: "KL", departure: "18:20", arrival: "07:50", duration: 7.30, stops: 0, price: 487, airportIn: "JFK", airportOut: "AMS", color: "#38a6c8" },
+  { airline: "Turkish Airlines", code: "TK", departure: "19:10", arrival: "12:50", duration: 10.40, stops: 1, price: 472, airportIn: "JFK", airportOut: "IST", color: "#c74343" },
+  { airline: "Swiss", code: "LX", departure: "18:05", arrival: "08:25", duration: 8.20, stops: 0, price: 573, airportIn: "JFK", airportOut: "ZRH", color: "#cf3030" },
+  { airline: "Iberia", code: "IB", departure: "17:25", arrival: "06:20", duration: 7.55, stops: 0, price: 452, airportIn: "JFK", airportOut: "MAD", color: "#d52e36" },
+  { airline: "Singapore Airlines", code: "SQ", departure: "23:50", arrival: "06:10", duration: 18.20, stops: 1, price: 842, airportIn: "JFK", airportOut: "SIN", color: "#79633f" },
+  { airline: "Cathay Pacific", code: "CX", departure: "01:35", arrival: "06:50", duration: 16.15, stops: 1, price: 775, airportIn: "JFK", airportOut: "HKG", color: "#6b8795" },
+  { airline: "Japan Airlines", code: "JL", departure: "12:25", arrival: "15:55", duration: 14.30, stops: 1, price: 815, airportIn: "JFK", airportOut: "HND", color: "#d64a49" },
+  { airline: "ANA", code: "NH", departure: "13:10", arrival: "16:35", duration: 14.25, stops: 1, price: 829, airportIn: "JFK", airportOut: "HND", color: "#315ca8" },
+  { airline: "Korean Air", code: "KE", departure: "12:40", arrival: "16:20", duration: 14.40, stops: 1, price: 798, airportIn: "JFK", airportOut: "ICN", color: "#4a74a8" },
+  { airline: "Qantas", code: "QF", departure: "21:30", arrival: "06:50", duration: 20.20, stops: 1, price: 1048, airportIn: "LAX", airportOut: "SYD", color: "#df3d42" },
+  { airline: "Air New Zealand", code: "NZ", departure: "20:40", arrival: "06:15", duration: 13.35, stops: 0, price: 969, airportIn: "LAX", airportOut: "AKL", color: "#191919" },
+  { airline: "LATAM", code: "LA", departure: "22:15", arrival: "11:25", duration: 10.10, stops: 0, price: 635, airportIn: "MIA", airportOut: "GRU", color: "#3c4d91" },
+  { airline: "Avianca", code: "AV", departure: "07:35", arrival: "13:50", duration: 5.15, stops: 0, price: 389, airportIn: "MIA", airportOut: "BOG", color: "#b82e32" },
+  { airline: "Aeromexico", code: "AM", departure: "08:25", arrival: "11:40", duration: 4.15, stops: 0, price: 342, airportIn: "MIA", airportOut: "MEX", color: "#284d78" },
+  { airline: "Copa Airlines", code: "CM", departure: "09:15", arrival: "14:05", duration: 4.50, stops: 0, price: 418, airportIn: "MIA", airportOut: "PTY", color: "#244e83" },
+  { airline: "Alaska Airlines", code: "AS", departure: "08:05", arrival: "11:35", duration: 5.30, stops: 0, price: 286, airportIn: "SEA", airportOut: "ANC", color: "#4c6694" },
+  { airline: "JetBlue", code: "B6", departure: "10:20", arrival: "12:50", duration: 3.30, stops: 0, price: 224, airportIn: "BOS", airportOut: "SJU", color: "#315aab" },
+  { airline: "Ryanair", code: "FR", departure: "06:30", arrival: "09:20", duration: 2.50, stops: 0, price: 89, airportIn: "DUB", airportOut: "LGW", color: "#3959a3" },
+  { airline: "easyJet", code: "U2", departure: "08:45", arrival: "11:15", duration: 2.30, stops: 0, price: 96, airportIn: "LGW", airportOut: "CDG", color: "#de7435" },
+  { airline: "Air India", code: "AI", departure: "13:45", arrival: "02:10", duration: 14.25, stops: 1, price: 738, airportIn: "JFK", airportOut: "DEL", color: "#ba4851" },
+  { airline: "IndiGo", code: "6E", departure: "05:20", arrival: "09:15", duration: 3.55, stops: 0, price: 164, airportIn: "DEL", airportOut: "BOM", color: "#415f9b" },
+  { airline: "Ethiopian Airlines", code: "ET", departure: "22:40", arrival: "14:10", duration: 13.30, stops: 1, price: 681, airportIn: "IAD", airportOut: "ADD", color: "#9c7650" },
+  { airline: "EgyptAir", code: "MS", departure: "23:10", arrival: "15:40", duration: 10.30, stops: 1, price: 578, airportIn: "JFK", airportOut: "CAI", color: "#8e6d38" },
+  { airline: "EVA Air", code: "BR", departure: "11:20", arrival: "16:15", duration: 14.55, stops: 1, price: 772, airportIn: "LAX", airportOut: "TPE", color: "#5f9a51" }
 ];
 
 const state = { trip: "round", origin: "New York", destination: "London" };
@@ -16,6 +67,20 @@ function toDateInputValue(date) {
 
 function formatDate(dateString) {
   return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(new Date(dateString + "T12:00:00"));
+}
+
+function renderAirlineFilters() {
+  document.querySelector("#airlineFilters").innerHTML = airlineDirectory.map(([name, code, color]) =>
+    `<label title="${name}">
+      <input type="checkbox" name="airlines" value="${name}" checked>
+      <span class="filter-airline-dot" style="background:${color}"></span>
+      ${name}
+    </label>`
+  ).join("");
+
+  document.querySelectorAll('input[name="airlines"]').forEach(input =>
+    input.addEventListener("change", renderFlights)
+  );
 }
 
 function setInitialDates() {
@@ -147,6 +212,7 @@ function showToast(message) {
   showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
 }
 
+renderAirlineFilters();
 setInitialDates();
 renderFlexibleDates();
 renderFlights();
