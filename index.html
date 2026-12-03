@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyFare - Find better flight prices</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="SkyFare home">
+      <span class="brand-mark" aria-hidden="true">✈</span>
+      <span>SkyFare</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a class="nav-link active" href="#search">Flights</a>
+      <a class="nav-link" href="#alerts">My Alerts</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="search">
+      <div class="hero-copy">
+        <p class="eyebrow">SMARTER FLIGHT SEARCH</p>
+        <h1>Where will you go next?</h1>
+        <p>Compare fares and find the best time to book.</p>
+      </div>
+
+      <form class="search-panel" id="searchForm">
+        <div class="trip-type" role="group" aria-label="Trip type">
+          <button type="button" class="trip-button active" data-trip="round">Round trip</button>
+          <button type="button" class="trip-button" data-trip="one">One way</button>
+        </div>
+
+        <div class="search-grid">
+          <label class="field">
+            <span>From</span>
+            <div class="input-wrap">
+              <span class="field-icon">◎</span>
+              <input id="origin" list="airports" value="New York" aria-label="Origin">
+            </div>
+          </label>
+          <button type="button" class="swap-button" id="swapButton" aria-label="Swap origin and destination">⇄</button>
+          <label class="field">
+            <span>To</span>
+            <div class="input-wrap">
+              <span class="field-icon">◎</span>
+              <input id="destination" list="airports" value="London" aria-label="Destination">
+            </div>
+          </label>
+          <label class="field">
+            <span>Depart</span>
+            <input id="departDate" type="date" aria-label="Departure date">
+          </label>
+          <label class="field return-field" id="returnField">
+            <span>Return</span>
+            <input id="returnDate" type="date" aria-label="Return date">
+          </label>
+          <label class="field">
+            <span>Travelers</span>
+            <select id="passengers" aria-label="Number of travelers">
+              <option value="1">1 traveler</option>
+              <option value="2">2 travelers</option>
+              <option value="3">3 travelers</option>
+              <option value="4">4 travelers</option>
+            </select>
+          </label>
+        </div>
+        <button class="search-button" type="submit"><span aria-hidden="true">⌕</span> Search flights</button>
+      </form>
+      <datalist id="airports">
+        <option value="New York"></option>
+        <option value="London"></option>
+        <option value="Paris"></option>
+        <option value="Dubai"></option>
+        <option value="Tokyo"></option>
+        <option value="Singapore"></option>
+        <option value="Los Angeles"></option>
+        <option value="Toronto"></option>
+      </datalist>
+    </section>
+
+    <section class="results-section">
+      <div class="flexible-dates" id="flexibleDates">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">FLEXIBLE DATES</p>
+            <h2>Cheapest nearby dates</h2>
+          </div>
+          <button type="button" class="text-button" id="toggleFlexible">Hide</button>
+        </div>
+        <div class="date-cards" id="dateCards"></div>
+      </div>
+
+      <div class="content-grid">
+        <aside class="filters" aria-label="Flight filters">
+          <div class="filter-header">
+            <h3>Filters</h3>
+            <button type="button" class="text-button" id="resetFilters">Reset</button>
+          </div>
+          <fieldset>
+            <legend>Stops</legend>
+            <label><input type="checkbox" name="stops" value="0" checked> Nonstop</label>
+            <label><input type="checkbox" name="stops" value="1" checked> 1 stop</label>
+            <label><input type="checkbox" name="stops" value="2" checked> 2+ stops</label>
+          </fieldset>
+          <fieldset>
+            <legend>Airlines</legend>
+            <label><input type="checkbox" name="airlines" value="Skyline" checked> Skyline</label>
+            <label><input type="checkbox" name="airlines" value="Atlantic" checked> Atlantic</label>
+            <label><input type="checkbox" name="airlines" value="CloudJet" checked> CloudJet</label>
+            <label><input type="checkbox" name="airlines" value="Pacific" checked> Pacific</label>
+          </fieldset>
+          <fieldset>
+            <legend>Max duration</legend>
+            <input id="durationFilter" type="range" min="8" max="18" value="18">
+            <div class="range-label"><span>8h</span><strong id="durationValue">18h</strong></div>
+          </fieldset>
+        </aside>
+
+        <div class="flight-results">
+          <div class="results-toolbar">
+            <div>
+              <p class="eyebrow">AVAILABLE FLIGHTS</p>
+              <h2 id="resultsTitle">New York to London</h2>
+            </div>
+            <label class="sort-label">Sort by
+              <select id="sortSelect">
+                <option value="price">Lowest price</option>
+                <option value="duration">Shortest duration</option>
+                <option value="departure">Earliest departure</option>
+              </select>
+            </label>
+          </div>
+          <div id="flightList" class="flight-list" aria-live="polite"></div>
+        </div>
+
+        <aside class="insights" aria-label="Fare insights">
+          <div class="insight-card">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">PRICE INSIGHT</p>
+                <h3>Good time to buy</h3>
+              </div>
+              <span class="status-badge">Good deal</span>
+            </div>
+            <p class="insight-copy">This route is currently <strong id="priceComparison">12% below</strong> the 90-day average.</p>
+            <canvas id="priceChart" width="300" height="150" aria-label="Fare history chart"></canvas>
+          </div>
+
+          <div class="alert-card" id="alerts">
+            <span class="alert-icon">◎</span>
+            <div>
+              <h3>Track this route</h3>
+              <p>Get notified when fares drop below your target.</p>
+            </div>
+            <div class="alert-form">
+              <label for="targetPrice">Target price</label>
+              <div class="price-input"><span>$</span><input id="targetPrice" type="number" min="100" value="500"></div>
+              <button type="button" id="createAlert">Create alert</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
